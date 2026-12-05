@@ -8,7 +8,7 @@ interface AllocationBoxProps {
   allocation: Allocation;
 }
 
-export default function AllocationBox({ allocation }: AllocationBoxProps) {
+export default function AllocationsBox({ allocation }: AllocationBoxProps) {
   const [claimed, setClaimed] = useState<boolean | null>(null);
   const [error, setError] = useState(false);
 

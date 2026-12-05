@@ -4,7 +4,7 @@ import SearchField from '@/components/SearchField';
 import QrCode from '@/components/QrCode';
 import CopyButton from '@/components/CopyButton';
 import BalanceBoxes from '@/components/BalanceBoxes';
-import AllocationsBoxes from '@/components/AllocationsBoxes';
+import AllocationsBox from '@/components/AllocationsBox';
 import { fetchEvmBalances, type EvmBalances } from '@/lib/chain';
 import { getAllocations, type Allocation } from '@/lib/allocations';
 import { isValidLegacyAddress } from '@/lib/address';
@@ -252,7 +252,7 @@ function LegacySection({ address }: { address: string }) {
       ) : (
         <div className="space-y-4">
           {allocations.map((a) => (
-            <AllocationsBoxes key={a.index} allocation={a} />
+            <AllocationsBox key={a.index} allocation={a} />
           ))}
         </div>
       )}
