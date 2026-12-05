@@ -33,7 +33,7 @@ export default function AllocationBox({ allocation }: AllocationBoxProps) {
           </p>
           <p className="mt-2 font-display text-2xl font-semibold text-white">
             {formatAmount(allocation.amount)}{' '}
-            <span className="text-base font-normal text-slate-400">SWIFT</span>
+            <span className="text-2xl font-normal text-slate-400">SWIFT</span>
           </p>
           <p className="mt-1 text-sm text-slate-400">Maturity: {allocation.date}</p>
         </div>
@@ -48,7 +48,7 @@ export default function AllocationBox({ allocation }: AllocationBoxProps) {
             </span>
           ) : claimed ? (
             <span className="rounded-lg border border-slate-500/30 bg-slate-500/10 px-3 py-1.5 text-sm font-medium text-slate-300">
-              Already Forkdropped/Claimed
+              Already Claimed
             </span>
           ) : (
             <>

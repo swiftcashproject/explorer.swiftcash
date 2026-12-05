@@ -135,7 +135,7 @@ function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'e
       </h1>
       <p className="mt-4 max-w-xl text-slate-400">
         Paste a legacy SwiftCash address (starts with S) or a BNB Chain address
-        (starts with 0x) to see balances, staking and forkdrop allocations.
+        (starts with 0x) to see balances, staking and migration allocations.
       </p>
       <div className="mt-8 w-full max-w-2xl">
         <SearchField onFound={onSearch} />
@@ -237,10 +237,10 @@ function LegacySection({ address }: { address: string }) {
 
   return (
     <section>
-      <SectionTitle>Forkdrop Allocations</SectionTitle>
+      <SectionTitle>Migration Allocations</SectionTitle>
       {!allocations ? (
         <div className="rounded-2xl border border-white/10 bg-navy-850 p-6 text-slate-400">
-          No forkdrop allocations were found for this address.
+          No migration allocations were found for this address.
         </div>
       ) : (
         <div className="space-y-4">

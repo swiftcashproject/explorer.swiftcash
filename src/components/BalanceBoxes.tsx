@@ -26,7 +26,7 @@ function BalanceRow({ label, value, unit, button }: Row) {
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
           <p className="mt-2 font-display text-2xl font-semibold text-white">
             {formatAmount(value)}{' '}
-            <span className="text-base font-normal text-slate-400">{unit}</span>
+            <span className="text-2xl font-normal text-slate-400">{unit}</span>
           </p>
         </div>
         <a
