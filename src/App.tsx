@@ -1,0 +1,270 @@
+import { useEffect, useState } from 'react';
+import { Loader2, TextSearch, Earth, Wallet, Binoculars, SearchCheck } from 'lucide-react';
+import SearchField from '@/components/SearchField';
+import QrCode from '@/components/QrCode';
+import CopyButton from '@/components/CopyButton';
+import BalanceBoxes from '@/components/BalanceBoxes';
+import AllocationBox from '@/components/AllocationBox';
+import { fetchEvmBalances, type EvmBalances } from '@/lib/chain';
+import { getAllocations, type Allocation } from '@/lib/allocations';
+import { isValidLegacyAddress } from '@/lib/address';
+
+type Route = { view: 'landing' } | { view: 'results'; address: string; type: 'legacy' | 'evm' };
+
+export default function App() {
+  const [route, setRoute] = useState<Route>({ view: 'landing' });
+
+  useEffect(() => {
+    const apply = async () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) {
+        setRoute({ view: 'landing' });
+        return;
+      }
+      const [kind, ...rest] = hash.split('/');
+      const address = decodeURIComponent(rest.join('/'));
+      if (kind === 'legacy' && address.startsWith('S') && (await isValidLegacyAddress(address))) {
+        setRoute({ view: 'results', address, type: 'legacy' });
+      } else if (kind === 'bnb' && /^0x[0-9a-fA-F]{40}$/.test(address)) {
+        setRoute({ view: 'results', address, type: 'evm' });
+      } else {
+        setRoute({ view: 'landing' });
+      }
+    };
+    apply();
+    window.addEventListener('hashchange', apply);
+    return () => window.removeEventListener('hashchange', apply);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
+
+  const go = (address: string, type: 'legacy' | 'evm') => {
+    const kind = type === 'evm' ? 'bnb' : 'legacy';
+    window.location.hash = `${kind}/${encodeURIComponent(address)}`;
+  };
+
+  return (
+    <div className="min-h-screen bg-navy-900 text-white">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(59,159,255,0.15),transparent_60%)]" />
+      <div className="relative">
+        <Header onHome={() => (window.location.hash = '')} />
+        <main className="mx-auto w-full max-w-3xl px-4 pb-20">
+          {route.view === 'landing' ? (
+            <Landing onSearch={go} />
+          ) : (
+            <Results
+              key={`${route.type}:${route.address}`}
+              address={route.address}
+              type={route.type}
+            />
+          )}
+        </main>
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+function Header({ onHome }: { onHome: () => void }) {
+  return (
+    <header className="border-b border-white/5">
+      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-6">
+        <button
+          onClick={onHome}
+          className="flex items-center gap-3 text-left"
+          aria-label="Go to home page"
+        >
+          <div className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-swift-500">
+            <TextSearch className="h-6 w-6 text-white" />
+          </div>
+          <div>
+            <p className="font-display text-2xl font-black leading-tight tracking-tight text-white">
+              Swift<span className="text-sky-400">Cash</span>
+            </p>
+            <p className="text-xs tracking-[0.08rem] text-slate-400">Address Explorer</p>
+          </div>
+        </button>
+        <nav className="flex items-center gap-2">
+          <a
+            href="https://app.swiftcash.cc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <Wallet className="h-4 w-4 -translate-y-[0.035rem]" /> <span className="hidden sm:inline">Wallet</span>
+          </a>
+          <a
+            href="https://swiftcash.cc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <Earth className="h-4 w-4 -translate-y-[0.035rem]" /> <span className="hidden sm:inline">Website</span>
+          </a>
+          <a
+            href="https://bscscan.com/token/0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <Binoculars className="h-4 w-4 -translate-y-[0.035rem]" /> <span className="hidden sm:inline">BSCScan</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="flex items-center justify-center gap-2 border-t border-white/5 py-8 text-center text-sm text-slate-500">
+      <SearchCheck className="h-4 w-4 -translate-y-[0.05rem]" />
+      Read-only lookup . No wallet connection required
+    </footer>
+  );
+}
+
+function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'evm') => void }) {
+  return (
+    <div className="flex flex-col items-center pt-10 text-center sm:pt-14">
+      <h1 className="font-display text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl">
+        Enter a{' '}
+        <span className="text-sky-400">SwiftCash</span> address
+      </h1>
+      <p className="mt-4 max-w-xl text-slate-400">
+        Paste a legacy SwiftCash address (starts with S) or a BNB Chain address
+        (starts with 0x) to see balances, staking and forkdrop allocations.
+      </p>
+      <div className="mt-8 w-full max-w-2xl">
+        <SearchField onFound={onSearch} />
+      </div>
+      <div className="mt-12 grid w-full max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
+        <Feature
+          title="Legacy Forkdrops"
+          body="Check migration allocations of a legacy SwiftCash address."
+        />
+        <Feature
+          title="BNB Chain Balances"
+          body="Live SWIFT balances, and accrued interest, read directly from chain."
+        />
+        <Feature
+          title="Read-Only"
+          body="No wallet connection, no signing. Lookups never touch your funds."
+        />
+      </div>
+    </div>
+  );
+}
+
+function Feature({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-navy-850 p-5">
+      <p className="font-display font-semibold text-white">{title}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-400">{body}</p>
+    </div>
+  );
+}
+
+interface ResultsProps {
+  address: string;
+  type: 'legacy' | 'evm';
+}
+
+function Results({ address, type }: ResultsProps) {
+  return (
+    <div className="pt-10">
+      <AddressHeader address={address} type={type} />
+      {type === 'evm' ? <EvmSection address={address} /> : <LegacySection address={address} />}
+    </div>
+  );
+}
+
+function AddressHeader({ address, type }: { address: string; type: 'legacy' | 'evm' }) {
+  return (
+    <div className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-navy-850 p-6 sm:flex-row sm:p-8">
+      <QrCode data={address} />
+      <div className="min-w-0 flex-1 text-center sm:text-left">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          {type === 'legacy' ? 'Legacy SwiftCash address' : 'BNB Chain address'}
+        </p>
+        <p className="mt-2 break-all font-mono text-sm text-white sm:text-base">{address}</p>
+        <div className="mt-4 flex justify-center sm:justify-start">
+          <CopyButton text={address} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionTitle({ children }: { children: string }) {
+  return (
+    <h2 className="mb-4 mt-10 font-display text-xl font-semibold text-white">{children}</h2>
+  );
+}
+
+function EvmSection({ address }: { address: string }) {
+  const [balances, setBalances] = useState<EvmBalances | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchEvmBalances(address)
+      .then((b) => !cancelled && setBalances(b))
+      .catch(() => !cancelled && setError(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [address]);
+
+  return (
+    <section>
+      <SectionTitle>Balances</SectionTitle>
+      {error ? (
+        <ErrorBox message="Could not load balances from the BNB Chain network. Please try again." />
+      ) : balances ? (
+        <BalanceBoxes balances={balances} />
+      ) : (
+        <LoadingBox label="Reading on-chain balances" />
+      )}
+    </section>
+  );
+}
+
+function LegacySection({ address }: { address: string }) {
+  const [allocations] = useState<Allocation[] | null>(() => getAllocations(address));
+
+  return (
+    <section>
+      <SectionTitle>Forkdrop Allocations</SectionTitle>
+      {!allocations ? (
+        <div className="rounded-2xl border border-white/10 bg-navy-850 p-6 text-slate-400">
+          No forkdrop allocations were found for this address.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {allocations.map((a) => (
+            <AllocationBox key={a.index} allocation={a} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function LoadingBox({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-navy-850 p-6 text-slate-400">
+      <Loader2 className="h-5 w-5 animate-spin text-swift-400" /> {label}
+    </div>
+  );
+}
+
+function ErrorBox({ message }: { message: string }) {
+  return (
+    <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-rose-300">
+      {message}
+    </div>
+  );
+}
