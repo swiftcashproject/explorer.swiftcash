@@ -4,10 +4,11 @@ import SearchField from '@/components/SearchField';
 import QrCode from '@/components/QrCode';
 import CopyButton from '@/components/CopyButton';
 import BalanceBoxes from '@/components/BalanceBoxes';
-import AllocationBox from '@/components/AllocationBox';
+import AllocationsBoxes from '@/components/AllocationsBoxes';
 import { fetchEvmBalances, type EvmBalances } from '@/lib/chain';
 import { getAllocations, type Allocation } from '@/lib/allocations';
 import { isValidLegacyAddress } from '@/lib/address';
+import { prettyAddress } from '@/lib/format';
 
 type Route = { view: 'landing' } | { view: 'results'; address: string; type: 'legacy' | 'evm' };
 
@@ -130,8 +131,7 @@ function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'e
   return (
     <div className="flex flex-col items-center pt-10 text-center sm:pt-14">
       <h1 className="font-display text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl">
-        Enter a{' '}
-        <span className="text-sky-400">SwiftCash</span> address
+        <span className="text-sky-400">SwiftCash</span> Address
       </h1>
       <p className="mt-4 max-w-xl text-slate-400">
         Paste a legacy SwiftCash address (starts with S) or a BNB Chain address
@@ -143,15 +143,15 @@ function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'e
       <div className="mt-12 grid w-full max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
         <Feature
           title="Legacy Forkdrops"
-          body="Check migration allocations of a legacy SwiftCash address."
+          body="Check migration allocations and claim statuses of a legacy SwiftCash address."
         />
         <Feature
           title="BNB Chain Balances"
-          body="Live SWIFT balances, and accrued interest, read directly from chain."
+          body="Available SWIFT balance, staked balance and accrued interest, read directly from the blockchain."
         />
         <Feature
           title="Read-Only"
-          body="No wallet connection, no signing. Lookups never touch your funds."
+          body="No wallet connection, private keys or signatures. Lookups never touch your funds."
         />
       </div>
     </div>
@@ -160,9 +160,13 @@ function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'e
 
 function Feature({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-navy-850 p-5">
-      <p className="font-display font-semibold text-white">{title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-slate-400">{body}</p>
+    <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+      <h3 className="text-base font-semibold text-white sm:text-sm">
+        {title}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-slate-400 sm:text-xs">
+        {body}
+      </p>
     </div>
   );
 }
@@ -189,7 +193,10 @@ function AddressHeader({ address, type }: { address: string; type: 'legacy' | 'e
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           {type === 'legacy' ? 'Legacy SwiftCash address' : 'BNB Chain address'}
         </p>
-        <p className="mt-2 break-all font-mono text-sm text-white sm:text-base">{address}</p>
+        <p className="mt-2 break-all font-mono text-sm text-white sm:text-base">
+          <span className="sm:hidden">{prettyAddress(address)}</span>
+          <span className="hidden sm:inline">{address}</span>
+        </p>
         <div className="mt-4 flex justify-center sm:justify-start">
           <CopyButton text={address} />
         </div>
@@ -245,7 +252,7 @@ function LegacySection({ address }: { address: string }) {
       ) : (
         <div className="space-y-4">
           {allocations.map((a) => (
-            <AllocationBox key={a.index} allocation={a} />
+            <AllocationsBoxes key={a.index} allocation={a} />
           ))}
         </div>
       )}

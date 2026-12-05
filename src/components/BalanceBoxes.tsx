@@ -21,7 +21,7 @@ function isZero(v: string): boolean {
 function BalanceRow({ label, value, unit, button }: Row) {
   return (
     <div className="rounded-2xl border border-white/10 bg-navy-850 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
           <p className="mt-2 font-display text-2xl font-semibold text-white">
