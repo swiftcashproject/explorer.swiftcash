@@ -41,5 +41,6 @@ export async function fetchEvmBalances(address: string): Promise<EvmBalances> {
 }
 
 export async function fetchHasClaimed(index: number): Promise<boolean> {
+  if(index === 0) return true;
   return (await migration.hasClaimed(index)) as boolean;
 }
