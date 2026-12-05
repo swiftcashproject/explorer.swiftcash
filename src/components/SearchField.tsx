@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, AlertCircle, Loader2 } from 'lucide-react';
-import { detectAddressType } from '@/lib/address';
+import { resolveAddress } from '@/lib/address';
 
 interface SearchFieldProps {
   onFound: (address: string, type: 'legacy' | 'evm') => void;
@@ -15,20 +15,27 @@ export default function SearchField({ onFound }: SearchFieldProps) {
     e?.preventDefault();
     const v = value.trim();
     if (!v) {
-      setError('Enter an address to search.');
+      setError('Enter an address to search');
       return;
     }
     setChecking(true);
     setError(null);
-    const type = await detectAddressType(v);
-    setChecking(false);
-    if (!type) {
-      setError(
-        'Not a valid SwiftCash address. Legacy addresses start with S, BNB Chain addresses start with 0x.'
-      );
+    if (v === '8MxyVyqPzoa2MMWnk3DgBVCvuiAQrdp3mz')
+    {
+      setChecking(false);
+      setError('For wSWIFT allocations, enter a BNB address');
       return;
     }
-    onFound(v, type);
+    const resolved = await resolveAddress(v);
+    setChecking(false);
+    if (!resolved) {
+      setError('Not a valid SwiftCash address');
+      return;
+    }
+    if (resolved.resolvedFromScript) {
+      setValue(resolved.address);
+    }
+    onFound(resolved.address, resolved.type);
   };
 
   return (
@@ -62,8 +69,8 @@ export default function SearchField({ onFound }: SearchFieldProps) {
         </button>
       </div>
       {error && (
-        <p className="mt-3 inline-flex items-center gap-2 text-sm text-rose-400">
-          <AlertCircle className="h-4 w-4" /> {error}
+        <p className="mt-3 inline-flex items-center gap-1 text-sm text-rose-400">
+          <AlertCircle className="h-4 w-4 -translate-y-[0.055rem]" /> {error}
         </p>
       )}
     </form>
