@@ -193,7 +193,7 @@ function AddressHeader({ address, type }: { address: string; type: 'legacy' | 'e
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           {type === 'legacy' ? 'Legacy SwiftCash address' : 'BNB Chain address'}
         </p>
-        <p className="mt-2 break-all font-mono text-sm text-white sm:text-base">
+        <p className="mt-2 break-all text-sm text-white sm:text-base">
           <span className="sm:hidden">{prettyAddress(address)}</span>
           <span className="hidden sm:inline">{address}</span>
         </p>

@@ -21,8 +21,7 @@ export default {
       },
       fontFamily: {
         sans: ['Oxanium', 'system-ui', 'sans-serif'],
-        display: ['Oxanium', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        display: ['Oxanium', 'system-ui', 'sans-serif']
       },
     },
   },
