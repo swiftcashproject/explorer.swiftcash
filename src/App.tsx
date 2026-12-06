@@ -247,7 +247,7 @@ function LegacySection({ address }: { address: string }) {
       <SectionTitle>Migration Allocations</SectionTitle>
       {!allocations ? (
         <div className="rounded-2xl border border-white/10 bg-navy-850 p-6 text-slate-400">
-          No migration allocations were found for this address.
+          No allocation was found for this address.
         </div>
       ) : (
         <div className="space-y-4">

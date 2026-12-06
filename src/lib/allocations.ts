@@ -4,7 +4,7 @@ export interface Allocation {
   date: string;
 }
 
-import data from '../allocations.json';
+import data from '@/data/allocations.json';
 
 const table = (data as { addresses: Record<string, Allocation[]> }).addresses;
 

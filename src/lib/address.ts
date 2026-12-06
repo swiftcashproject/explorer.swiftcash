@@ -1,5 +1,5 @@
 import { base58 } from '@scure/base';
-import scriptsData from '../scripts.json';
+import scriptsData from '@/data/scripts.json';
 
 export type AddressType = 'legacy' | 'evm';
 
