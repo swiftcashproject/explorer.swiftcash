@@ -55,11 +55,19 @@ export default function App() {
           {route.view === 'landing' ? (
             <Landing onSearch={go} />
           ) : (
-            <Results
-              key={`${route.type}:${route.address}`}
-              address={route.address}
-              type={route.type}
-            />
+            <>
+              <div className="pt-8">
+                <SearchField
+                  key={`search:${route.type}:${route.address}`}
+                  onFound={go}
+                />
+              </div>
+              <Results
+                key={`${route.type}:${route.address}`}
+                address={route.address}
+                type={route.type}
+              />
+            </>
           )}
         </main>
         <Footer />
@@ -178,7 +186,7 @@ interface ResultsProps {
 
 function Results({ address, type }: ResultsProps) {
   return (
-    <div className="pt-10">
+    <div className="pt-6">
       <AddressHeader address={address} type={type} />
       {type === 'evm' ? <EvmSection address={address} /> : <LegacySection address={address} />}
     </div>
