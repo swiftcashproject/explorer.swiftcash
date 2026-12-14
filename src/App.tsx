@@ -51,7 +51,7 @@ export default function App() {
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(59,159,255,0.15),transparent_60%)]" />
       <div className="relative">
         <Header onHome={() => (window.location.hash = '')} />
-        <main className="mx-auto w-full max-w-3xl px-4 pb-20">
+        <main className="mx-auto w-full max-w-3xl px-4 pb-10">
           {route.view === 'landing' ? (
             <Landing onSearch={go} />
           ) : (
@@ -128,7 +128,7 @@ function Header({ onHome }: { onHome: () => void }) {
 
 function Footer() {
   return (
-    <footer className="flex items-center justify-center gap-2 border-t border-white/5 py-8 text-center text-sm text-slate-500">
+    <footer className="flex items-center justify-center gap-2 border-t border-white/5 py-3 text-center text-sm text-slate-500">
       <SearchCheck className="h-4 w-4 -translate-y-[0.05rem]" />
       Read-only lookup . No wallet connection required
     </footer>
@@ -137,7 +137,7 @@ function Footer() {
 
 function Landing({ onSearch }: { onSearch: (address: string, type: 'legacy' | 'evm') => void }) {
   return (
-    <div className="flex flex-col items-center pt-10 text-center sm:pt-14">
+    <div className="flex flex-col items-center pt-5 text-center">
       <h1 className="font-display text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl">
         <span className="text-sky-400">SwiftCash</span> Address
       </h1>

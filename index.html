@@ -12,6 +12,19 @@
       href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' https:;
+        script-src 'self';
+        frame-src 'self';
+        style-src 'self' 'unsafe-inline' https:;
+        font-src 'self' data: https:;
+        img-src 'self' data: https:;
+        connect-src 'self' https:;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self' https:;
+    ">
   </head>
   <body>
     <div id="root"></div>
