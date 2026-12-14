@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Loader2, TextSearch, Earth, Wallet, Binoculars, SearchCheck } from 'lucide-react';
+import { Loader2, TextSearch, Earth, Wallet, Binoculars, SearchCheck, ReceiptText  } from 'lucide-react';
 import SearchField from '@/components/SearchField';
 import QrCode from '@/components/QrCode';
 import CopyButton from '@/components/CopyButton';
@@ -205,8 +205,20 @@ function AddressHeader({ address, type }: { address: string; type: 'legacy' | 'e
           <span className="sm:hidden">{prettyAddress(address)}</span>
           <span className="hidden sm:inline">{address}</span>
         </p>
-        <div className="mt-4 flex justify-center sm:justify-start">
+        <div className="mt-4 flex justify-center sm:justify-start gap-2">
           <CopyButton text={address} />
+          {type === 'evm' && (
+          <a
+            href={`https://bscscan.com/token/0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC?a=${address}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View transactions on BscScan"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <ReceiptText className="h-4 w-4" />
+            Transactions
+          </a>
+        )}
         </div>
       </div>
     </div>
