@@ -48,7 +48,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-navy-900 text-white">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(59,159,255,0.15),transparent_60%)]" />
       <div className="relative">
         <Header onHome={() => (window.location.hash = '')} />
         <main className="mx-auto w-full max-w-3xl px-4 pb-10">
