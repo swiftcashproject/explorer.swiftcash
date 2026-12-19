@@ -26,6 +26,10 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Install Python dependencies
+        run: |
+          python -m pip install web3 eth-abi
+
       - name: Generate rich list
         working-directory: richlist
         run: |
