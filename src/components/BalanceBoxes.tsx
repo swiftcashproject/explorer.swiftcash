@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import type { EvmBalances } from '@/lib/chain';
 import { formatAmount } from '@/lib/format';
-import contracts from '@/data/contracts';
+import contracts from '@/data/contracts.json';
 
 interface BalanceBoxesProps {
   balances: EvmBalances;

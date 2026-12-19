@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Loader2, TextSearch, Earth, Wallet, Binoculars, SearchCheck, ReceiptText  } from 'lucide-react';
+import { Loader2, TextSearch, Earth, Crown, Binoculars, SearchCheck, ReceiptText  } from 'lucide-react';
 import SearchField from '@/components/SearchField';
+import RichList from '@/components/RichList';
 import QrCode from '@/components/QrCode';
 import CopyButton from '@/components/CopyButton';
 import BalanceBoxes from '@/components/BalanceBoxes';
@@ -10,7 +11,10 @@ import { getAllocations, type Allocation } from '@/lib/allocations';
 import { isValidLegacyAddress } from '@/lib/address';
 import { prettyAddress } from '@/lib/format';
 
-type Route = { view: 'landing' } | { view: 'results'; address: string; type: 'legacy' | 'evm' };
+type Route =
+  | { view: 'landing' }
+  | { view: 'richlist' }
+  | { view: 'results'; address: string; type: 'legacy' | 'evm' };
 
 export default function App() {
   const [route, setRoute] = useState<Route>({ view: 'landing' });
@@ -20,6 +24,10 @@ export default function App() {
       const hash = window.location.hash.slice(1);
       if (!hash) {
         setRoute({ view: 'landing' });
+        return;
+      }
+      if (hash === 'richlist') {
+        setRoute({ view: 'richlist' });
         return;
       }
       const [kind, ...rest] = hash.split('/');
@@ -53,6 +61,8 @@ export default function App() {
         <main className="mx-auto w-full max-w-3xl px-4 pb-10">
           {route.view === 'landing' ? (
             <Landing onSearch={go} />
+          ) : route.view === 'richlist' ? (
+            <RichList />
           ) : (
             <>
               <div className="pt-8">
@@ -95,14 +105,12 @@ function Header({ onHome }: { onHome: () => void }) {
           </div>
         </button>
         <nav className="flex items-center gap-2">
-          <a
-            href="https://app.swiftcash.cc"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => (window.location.hash = 'richlist')}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <Wallet className="h-4 w-4 -translate-y-[0.035rem]" /> <span className="hidden sm:inline">Wallet</span>
-          </a>
+            <Crown className="h-4 w-4 -translate-y-[0.035rem]" /> <span className="hidden sm:inline">Rich List</span>
+          </button>
           <a
             href="https://swiftcash.cc"
             target="_blank"
