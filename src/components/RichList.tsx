@@ -37,6 +37,20 @@ const OVERLAPPING_CONTRACTS = new Set([
   '0x5549ed1e008fed5d7f242c60b524509e74dda5ec',
 ]);
 
+const RESERVES = [
+  {
+    address: '0xbbc6fc2e26dcdf41c6a7bd05ea2d15fdccf9bdc4',
+    label: 'Reserves: Liquidity Provisioning',
+  },
+];
+
+const reserveLabels = new Map(
+  RESERVES.map(({ address, label }) => [
+    address.toLowerCase(),
+    label,
+  ])
+);
+
 interface ContractHolder extends Holder {
   label: string;
   overlapping: boolean;
@@ -81,18 +95,35 @@ function displayAddress(address: string): string {
   return address;
 }
 
-function AddressLink({ address }: { address: string }) {
+
+function AddressLink({
+  address,
+  typeBadge,
+}: {
+  address: string;
+  typeBadge?: string;
+}) {
   const formatted = displayAddress(address);
+  const reserveLabel = reserveLabels.get(address.toLowerCase());
 
   return (
-    <a
-      href={`#${address.startsWith('S') ? 'legacy' : 'bnb'}/${address}`}
-      title={formatted}
-      className="block max-w-full truncate whitespace-nowrap text-sm text-slate-200 transition-colors hover:text-sky-400"
-    >
-      <span className="sm:hidden">{formatted.slice(0, 20)}...</span>
-      <span className="hidden sm:inline">{formatted}</span>
-    </a>
+    <div className="min-w-0 max-w-full">
+      <a
+        href={`#${address.startsWith('S') ? 'legacy' : 'bnb'}/${address}`}
+        title={formatted}
+        className="block max-w-full truncate whitespace-nowrap text-sm text-slate-200 transition-colors hover:text-sky-400"
+      >
+        <span className="sm:hidden">{formatted.slice(0, 24)}...</span>
+        <span className="hidden sm:inline">{formatted}</span>
+      </a>
+
+      {(typeBadge || reserveLabel) && (
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          {typeBadge && <AddressTypeBadge>{typeBadge}</AddressTypeBadge>}
+          {reserveLabel && <AddressTypeBadge>{reserveLabel}</AddressTypeBadge>}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -314,10 +345,16 @@ export default function RichList() {
 
                   <td className="min-w-0 overflow-hidden px-2 py-3 sm:px-4">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <AddressLink address={h.address} />
-                      <AddressTypeBadge>
-                        {isLegacy ? 'Legacy Address' : 'BNB Address'}
-                      </AddressTypeBadge>
+                      <AddressLink
+                        address={h.address}
+                        typeBadge={
+                          reserveLabels.has(h.address.toLowerCase())
+                            ? undefined
+                            : isLegacy
+                              ? 'Legacy Address'
+                              : 'BNB Address'
+                        }
+                      />
                     </div>
                   </td>
 
