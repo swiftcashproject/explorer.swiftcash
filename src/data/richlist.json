@@ -1,9 +1,13 @@
 {
-  "lastUpdated": "2026-12-19T05:35:54+00:00",
+  "lastUpdated": "2026-12-19T05:46:52+00:00",
   "holders": [
     {
       "address": "0x68b18cf8cfafce135d8c3686c119f7ab6e727fee",
       "balance": "256065587.54109304"
+    },
+    {
+      "address": "0x5549ed1e008fed5d7f242c60b524509e74dda5ec",
+      "balance": "48247761.460476314241206538"
     },
     {
       "address": "0x238a358808379702088667322f80ac48bad5e6c4",
