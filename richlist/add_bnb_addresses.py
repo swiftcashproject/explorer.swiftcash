@@ -250,10 +250,10 @@ def calculate_liquid_balances(events):
         amount = int(event["value"])
 
         # Exclude the staking contract from ordinary holder balances.
-        if sender != ZERO and sender != STAKING:
+        if sender != ZERO:
             balances[sender] = balances.get(sender, 0) - amount
 
-        if recipient != ZERO and recipient != STAKING:
+        if recipient != ZERO:
             balances[recipient] = balances.get(recipient, 0) + amount
 
     # Check that the transfer history produces valid balances.
