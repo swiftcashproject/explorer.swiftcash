@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from 'react';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { ExternalLink, Loader2, Lock } from 'lucide-react';
 import type { Allocation } from '@/lib/allocations';
 import { fetchHasClaimed } from '@/lib/chain';
 import { formatAmount } from '@/lib/format';
@@ -24,6 +25,11 @@ export default function AllocationsBox({ allocation }: AllocationBoxProps) {
     };
   }, [allocation.index]);
 
+  // Maturity date is interpreted as 00:00 UTC.
+  const maturityTimestamp = Date.parse(`${allocation.date}T00:00:00Z`);
+  const isMatured =
+    Number.isFinite(maturityTimestamp) && Date.now() >= maturityTimestamp;
+
   return (
     <div className="rounded-2xl border border-white/10 bg-navy-850 p-5">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -35,8 +41,8 @@ export default function AllocationsBox({ allocation }: AllocationBoxProps) {
             {formatAmount(allocation.amount)}{' '}
             <span className="text-2xl font-normal text-slate-400">SWIFT</span>
           </p>
-          <p className="mt-1 text-sm text-slate-400">Maturity: {allocation.date}</p>
         </div>
+
         <div className="flex flex-col items-end gap-2">
           {error ? (
             <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-sm text-amber-400">
@@ -50,7 +56,7 @@ export default function AllocationsBox({ allocation }: AllocationBoxProps) {
             <span className="rounded-lg border border-slate-500/30 bg-slate-500/10 px-3 py-1.5 text-sm font-medium text-slate-300">
               Already Claimed
             </span>
-          ) : (
+          ) : isMatured ? (
             <>
               <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-400">
                 Available to claim
@@ -63,6 +69,16 @@ export default function AllocationsBox({ allocation }: AllocationBoxProps) {
               >
                 Claim <ExternalLink className="h-4 w-4" />
               </a>
+            </>
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-sm font-medium text-amber-400">
+                <Lock className="h-3.5 w-3.5 shrink-0" />
+                Legacy HODL Deposit
+              </span>
+              <span className="rounded-lg border border-swift-500/30 bg-swift-500/10 px-3 py-1.5 text-sm font-medium text-swift-400">
+                Maturity: {allocation.date}
+              </span>
             </>
           )}
         </div>

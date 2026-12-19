@@ -264,11 +264,13 @@ export default function RichList() {
 
         <div className="space-y-1 text-sm text-slate-400">
           <p>
-            Only addresses holding at least 1 SWIFT are displayed.
             Overlapping smart contract balances are already included
             in the Holders section of the Rich List and should not be
             counted twice. Non-overlapping balances are separate and
-            can be counted independently. Last updated: {formattedTimestamp}.
+            can be counted independently.
+          </p>
+          <p>
+            Last updated: {formattedTimestamp}.
           </p>
         </div>
       </div>
@@ -297,9 +299,6 @@ export default function RichList() {
 
               <p className="font-display text-lg font-semibold text-white">
                 {formatBalance(c.balance)}{' '}
-                <span className="text-sm font-normal text-slate-400">
-                  SWIFT
-                </span>
               </p>
             </div>
           </div>
