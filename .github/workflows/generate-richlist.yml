@@ -1,0 +1,61 @@
+
+name: Generate Rich List
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Generate rich list
+        working-directory: richlist
+        run: |
+          python build_richlist.py
+          python add_bnb_addresses.py
+          python add_wswift_holders.py
+          python add_timestamp.py
+
+      - name: Copy final rich list to application
+        run: cp richlist/richlist.json src/data/richlist.json
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add richlist/*.json src/data/richlist.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "CHANGES=false" >> "$GITHUB_ENV"
+          else
+            git commit -m "Update rich list data"
+            git push origin main
+            echo "CHANGES=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Trigger deployment
+        if: env.CHANGES == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run "Deploy to GitHub Pages" --ref main
