@@ -1,13 +1,9 @@
 {
-  "lastUpdated": "2026-12-19T13:24:51+11:00",
+  "lastUpdated": "2026-12-19T05:04:01+00:00",
   "holders": [
     {
       "address": "0x68b18cf8cfafce135d8c3686c119f7ab6e727fee",
       "balance": "256065587.54109304"
-    },
-    {
-      "address": "0x5549ed1e008fed5d7f242c60b524509e74dda5ec",
-      "balance": "48247761.460476314241206538"
     },
     {
       "address": "0x238a358808379702088667322f80ac48bad5e6c4",
@@ -31,7 +27,7 @@
     },
     {
       "address": "0x01bef4c37fb4ab342b3a4d7c80ddb49a3642779e",
-      "balance": "7389213.518148329245416070"
+      "balance": "7389213.51814832924541607"
     },
     {
       "address": "0xb399bc8cf9c87f86a9679debdb34cc8fc60c41cd",
