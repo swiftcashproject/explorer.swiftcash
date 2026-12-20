@@ -283,7 +283,7 @@ export default function RichList() {
             key={c.address}
             className="rounded-2xl border border-white/10 bg-white/5 p-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-semibold text-white">{c.label}</p>
