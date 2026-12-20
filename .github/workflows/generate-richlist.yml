@@ -3,7 +3,7 @@ name: Generate Rich List
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '37 1 * * *'
 
   workflow_dispatch:
 
