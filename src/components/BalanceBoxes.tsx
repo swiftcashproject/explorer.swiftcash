@@ -91,6 +91,16 @@ export default function BalanceBoxes({ balances, address }: BalanceBoxesProps) {
           href={`https://bscscan.com/address/${activeAddress}#code`}
           showWhenZero={true}
         />
+
+        {!isZero(balances.wswift) && (
+          <BalanceRow
+            label="wSWIFT Allocation"
+            value={balances.wswift}
+            unit="SWIFT"
+            button="Claim"
+            showWhenZero={false}
+          />
+        )}
       </div>
     );
   }
