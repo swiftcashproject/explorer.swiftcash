@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Loader2, TextSearch, Earth, Crown, Binoculars, SearchCheck, ReceiptText  } from 'lucide-react';
+import { getAddress } from 'ethers';
 import SearchField from '@/components/SearchField';
 import RichList from '@/components/RichList';
 import QrCode from '@/components/QrCode';
@@ -201,31 +202,41 @@ function Results({ address, type }: ResultsProps) {
 }
 
 function AddressHeader({ address, type }: { address: string; type: 'legacy' | 'evm' }) {
+  let displayAddress = address;
+
+  if (type === 'evm') {
+    try {
+      displayAddress = getAddress(address);
+    } catch {
+      displayAddress = address;
+    }
+  }
+
   return (
     <div className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-navy-850 p-6 sm:flex-row sm:p-8">
-      <QrCode data={address} />
+      <QrCode data={displayAddress} />
       <div className="min-w-0 flex-1 text-center sm:text-left">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           {type === 'legacy' ? 'Legacy SwiftCash address' : 'BNB Chain address'}
         </p>
         <p className="mt-2 break-all text-sm text-white sm:text-base">
-          <span className="sm:hidden">{prettyAddress(address)}</span>
-          <span className="hidden sm:inline">{address}</span>
+          <span className="sm:hidden">{prettyAddress(displayAddress)}</span>
+          <span className="hidden sm:inline">{displayAddress}</span>
         </p>
         <div className="mt-4 flex justify-center sm:justify-start gap-2">
-          <CopyButton text={address} />
+          <CopyButton text={displayAddress} />
           {type === 'evm' && (
-          <a
-            href={`https://bscscan.com/token/0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC?a=${address}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View transactions on BscScan"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <ReceiptText className="h-4 w-4" />
-            Transactions
-          </a>
-        )}
+            <a
+              href={`https://bscscan.com/token/0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC?a=${displayAddress}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View transactions on BscScan"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <ReceiptText className="h-4 w-4" />
+              Transactions
+            </a>
+          )}
         </div>
       </div>
     </div>
