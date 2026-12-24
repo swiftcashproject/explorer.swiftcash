@@ -134,6 +134,13 @@ export default function BalanceBoxes({ balances, address }: BalanceBoxesProps) {
       button: 'Claim',
       showWhenZero: false,
     },
+    {
+      label: 'BNB Balance',
+      value: balances.bnb,
+      unit: 'BNB',
+      button: 'Send',
+      showWhenZero: true,
+    },
   ];
 
   return (

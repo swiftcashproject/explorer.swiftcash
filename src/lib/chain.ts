@@ -19,6 +19,7 @@ const wswift = new Contract(WSWIFT_TOKEN, WSWIFT_ABI, provider);
 const migration = new Contract(MIGRATION_ADDRESS, MIGRATION_ABI, provider);
 
 export interface EvmBalances {
+  bnb: string;
   swift: string;
   wswift: string;
   staked: string;
@@ -26,13 +27,15 @@ export interface EvmBalances {
 }
 
 export async function fetchEvmBalances(address: string): Promise<EvmBalances> {
-  const [b, w, s, i] = await Promise.all([
+  const [bnb, b, w, s, i] = await Promise.all([
+    provider.getBalance(address) as Promise<bigint>,
     swift.balanceOf(address) as Promise<bigint>,
     wswift.balanceOf(address) as Promise<bigint>,
     swift.stakedBalanceOf(address) as Promise<bigint>,
     swift.accruedInterestOf(address) as Promise<bigint>,
   ]);
   return {
+    bnb: formatUnits(bnb, 18),
     swift: formatUnits(b, 18),
     wswift: formatUnits(w, 18),
     staked: formatUnits(s, 18),
