@@ -39,7 +39,7 @@ const OVERLAPPING_CONTRACTS = new Set([
 
 const RESERVES = [
   {
-    address: '0xbbc6fc2e26dcdf41c6a7bd05ea2d15fdccf9bdc4',
+    address: '0x186ba3e093e68679bafe7c5e6944212953105649',
     label: 'Reserves: Liquidity Provisioning',
   },
 ];
