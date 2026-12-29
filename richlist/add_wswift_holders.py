@@ -20,6 +20,8 @@ RICH_LIST = Path("richlist.json")
 # Snapshot before wSWIFT balances are added.
 BASE_LIST = Path("richlist_pre_wswift.json")
 
+WEI = Decimal("1000000000000000000")
+
 
 # --------------------------------------------------
 # CSV IMPORT
@@ -112,7 +114,13 @@ def main():
 
     # Always start from the baseline.
     with BASE_LIST.open("r", encoding="utf-8") as f:
-        original_list = json.load(f)
+        original_data = json.load(f)
+
+    # Support both the old array and the metadata-wrapper format.
+    if isinstance(original_data, dict):
+        original_list = original_data["holders"]
+    else:
+        original_list = original_data
 
     combined = {}
 
@@ -125,7 +133,9 @@ def main():
         if key not in combined:
             combined[key] = {
                 "address": address,
-                "balance": Decimal("0")
+                "balance": Decimal("0"),
+                "liquidBalance": int(item.get("liquidBalance", "0")),
+                "shares": str(item.get("shares", "0"))
             }
 
         combined[key]["balance"] += balance
@@ -136,16 +146,26 @@ def main():
     )
 
     # Merge wSWIFT balances.
-    # Matching addresses have their balances added together.
+    # These are liquid SWIFT balances, not staking balances.
     for key, balance in wswift_holders.items():
 
         if key not in combined:
             combined[key] = {
                 "address": wswift_addresses[key],
-                "balance": Decimal("0")
+                "balance": Decimal("0"),
+                "liquidBalance": 0,
+                "shares": "0"
             }
 
+        raw_balance = balance * WEI
+
+        if raw_balance != raw_balance.to_integral_value():
+            raise ValueError(
+                f"wSWIFT balance has more than 18 decimal places: {balance}"
+            )
+
         combined[key]["balance"] += balance
+        combined[key]["liquidBalance"] += int(raw_balance)
 
     # Sort by balance, highest first.
     sorted_list = sorted(
@@ -158,13 +178,29 @@ def main():
     output = [
         {
             "address": item["address"],
-            "balance": format(item["balance"], "f")
+            "balance": format(item["balance"], "f"),
+            "liquidBalance": str(item["liquidBalance"]),
+            "shares": str(item["shares"])
         }
         for item in sorted_list
     ]
 
+    # Preserve all original metadata.
+    if isinstance(original_data, dict):
+
+        output_data = {
+            key: value
+            for key, value in original_data.items()
+            if key != "holders"
+        }
+
+        output_data["holders"] = output
+
+    else:
+        output_data = output
+
     with RICH_LIST.open("w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2)
+        json.dump(output_data, f, indent=2)
         f.write("\n")
 
     print("\nFinished successfully!")

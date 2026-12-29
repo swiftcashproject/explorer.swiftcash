@@ -1,4 +1,3 @@
-
 name: Generate Rich List
 
 on:
@@ -36,7 +35,6 @@ jobs:
           python build_richlist.py
           python add_bnb_addresses.py
           python add_wswift_holders.py
-          python add_timestamp.py
 
       - name: Copy final rich list to application
         run: cp richlist/richlist.json src/data/richlist.json
@@ -46,7 +44,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add src/data/richlist.json richlist/bnb_transfer_history.json
+          git add src/data/richlist.json
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
