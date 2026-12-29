@@ -1,5 +1,10 @@
 {
-  "lastUpdated": "2026-12-29T08:47:40+00:00",
+  "lastUpdated": "2026-12-29T22:30:26.844809+00:00",
+  "latestBlock": 142224825,
+  "staking": {
+    "poolBalance": "53836138817346971472035301",
+    "totalShares": "53700376957399260566398668"
+  },
   "holders": [
     {
       "address": "0x68b18cf8cfafce135d8c3686c119f7ab6e727fee",
@@ -15,14 +20,14 @@
     },
     {
       "address": "0x238a358808379702088667322f80ac48bad5e6c4",
-      "balance": "14427461.619622900010503072",
-      "liquidBalance": "14427461619622900010503072",
+      "balance": "14429489.438748275039257776",
+      "liquidBalance": "14424057048725080549198378",
       "shares": "0"
     },
     {
       "address": "0x186ba3e093e68679bafe7c5e6944212953105649",
-      "balance": "12548284.828448990442642626",
-      "liquidBalance": "3689503776935788283",
+      "balance": "12548293.948171345671320861",
+      "liquidBalance": "12809226132164466518",
       "shares": "12516637376521058026313536"
     },
     {
@@ -62,18 +67,18 @@
       "shares": "0"
     },
     {
+      "address": "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
+      "balance": "5020160.350834184412176085",
+      "liquidBalance": "5020160350834184412176085",
+      "shares": "0"
+    },
+    {
       "address": "SW5dNj7GtntEVEM6JZMAuTo6DzFGU6CHn3",
       "balance": "5017265.84315206"
     },
     {
-      "address": "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
-      "balance": "5016764.899658720179549626",
-      "liquidBalance": "5016764899658720179549626",
-      "shares": "0"
-    },
-    {
       "address": "0x0c049d403ceaff72e5ab9b7ea945096d739331bb",
-      "balance": "4210684.537343482357676591",
+      "balance": "4210684.537343482365967592",
       "liquidBalance": "54659797936456479830972",
       "shares": "4145544239486240447607250"
     },
@@ -206,6 +211,12 @@
     {
       "address": "SSj2K6h8uGwoJEeLEHSedesMQfHbiWMQ29",
       "balance": "1676532.69111321"
+    },
+    {
+      "address": "0xd16158fa0655e8b3c3f70569517cbc803d90d616",
+      "balance": "1673205.277914984264431872",
+      "liquidBalance": "342898840713289266952230",
+      "shares": "0"
     },
     {
       "address": "SYKAJf86m4e5d8D6VKmjjZpPY1QVhf8gJG",
@@ -664,12 +675,6 @@
       "balance": "344647.57020181"
     },
     {
-      "address": "0xd16158fa0655e8b3c3f70569517cbc803d90d616",
-      "balance": "342898.84071328926695223",
-      "liquidBalance": "342898840713289266952230",
-      "shares": "0"
-    },
-    {
       "address": "SU31SH2RhTCpRsddZuWUAbsb65cFXrZQCn",
       "balance": "335968.61019044"
     },
@@ -849,7 +854,7 @@
     },
     {
       "address": "0x8624fc0623b57266057927524377fd864d60ac29",
-      "balance": "148625.675129238863500655",
+      "balance": "148625.675129238863572480",
       "liquidBalance": "148625675129238863500655",
       "shares": "0"
     },
@@ -2022,6 +2027,12 @@
     {
       "address": "SexJvnsBdZPtQH9H6sZrwNNixtwZrKxwsw",
       "balance": "32882.39426229"
+    },
+    {
+      "address": "0x5aafc1f252d544f744d17a4e734afd6efc47ede4",
+      "balance": "32805.135721631883449792",
+      "liquidBalance": "17754896642730839069",
+      "shares": "0"
     },
     {
       "address": "SfyF7rSBPFVvZLm18kxPDyfFCTJpd8AoZe",
@@ -8140,12 +8151,6 @@
       "balance": "17.804291734441341233"
     },
     {
-      "address": "0x5aafc1f252d544f744d17a4e734afd6efc47ede4",
-      "balance": "17.754896642730839069",
-      "liquidBalance": "17754896642730839069",
-      "shares": "0"
-    },
-    {
       "address": "SNeRLJQ3i6WUNG2Q9H19AmGP3N5iZmpkfY",
       "balance": "17.64827321"
     },
@@ -9386,6 +9391,10 @@
       "balance": "0.9943433"
     },
     {
+      "address": "0xb585639ff3d61de1187d960cc18924d033f2768f",
+      "balance": "0.992870088841775656"
+    },
+    {
       "address": "0x89b8aa89fdd0507a99d334cbe3c808fafc7d850e",
       "balance": "0.945448967569892089"
     },
@@ -9666,6 +9675,24 @@
       "balance": "0.000000000000000003"
     },
     {
+      "address": "0x3bdb21ea8793acbf0ce18954865b7572694d037f",
+      "balance": "0.000000000000000002",
+      "liquidBalance": "2",
+      "shares": "0"
+    },
+    {
+      "address": "0x98cb8cc0048defc498e7c885619ce2e236664c46",
+      "balance": "0.000000000000000002",
+      "liquidBalance": "1",
+      "shares": "0"
+    },
+    {
+      "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "balance": "0.000000000000000002",
+      "liquidBalance": "1",
+      "shares": "0"
+    },
+    {
       "address": "0x0985cb79ad6e1d1e744f29a1cf6fcb3753065ee5",
       "balance": "0.000000000000000002"
     },
@@ -9706,9 +9733,21 @@
       "balance": "0.000000000000000002"
     },
     {
-      "address": "0x3bdb21ea8793acbf0ce18954865b7572694d037f",
-      "balance": "0.000000000000000002",
-      "liquidBalance": "2",
+      "address": "0x3e62e6b1d3f22408f24f052b5451cdaee061badc",
+      "balance": "0.000000000000000001",
+      "liquidBalance": "1",
+      "shares": "0"
+    },
+    {
+      "address": "0x7ad6c7b41a23c898af18ed7f94a13ef7b6b75443",
+      "balance": "0.000000000000000001",
+      "liquidBalance": "1",
+      "shares": "0"
+    },
+    {
+      "address": "0xa2849c30286efcb7ea8b5bc0c43e8ed406af9164",
+      "balance": "0.000000000000000001",
+      "liquidBalance": "1",
       "shares": "0"
     },
     {
@@ -10022,41 +10061,6 @@
     {
       "address": "0xfeff0fcd2d0debcea051be651924b89e7b78c906",
       "balance": "0.000000000000000001"
-    },
-    {
-      "address": "0x3e62e6b1d3f22408f24f052b5451cdaee061badc",
-      "balance": "0.000000000000000001",
-      "liquidBalance": "1",
-      "shares": "0"
-    },
-    {
-      "address": "0x98cb8cc0048defc498e7c885619ce2e236664c46",
-      "balance": "0.000000000000000001",
-      "liquidBalance": "1",
-      "shares": "0"
-    },
-    {
-      "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
-      "balance": "0.000000000000000001",
-      "liquidBalance": "1",
-      "shares": "0"
-    },
-    {
-      "address": "0x7ad6c7b41a23c898af18ed7f94a13ef7b6b75443",
-      "balance": "0.000000000000000001",
-      "liquidBalance": "1",
-      "shares": "0"
-    },
-    {
-      "address": "0xa2849c30286efcb7ea8b5bc0c43e8ed406af9164",
-      "balance": "0.000000000000000001",
-      "liquidBalance": "1",
-      "shares": "0"
     }
-  ],
-  "latestBlock": 142140776,
-  "staking": {
-    "poolBalance": "53836138817346971472035301",
-    "totalShares": "53700376957399260566398668"
-  }
+  ]
 }
