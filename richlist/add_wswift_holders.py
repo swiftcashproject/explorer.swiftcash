@@ -20,8 +20,6 @@ RICH_LIST = Path("richlist.json")
 # Snapshot before wSWIFT balances are added.
 BASE_LIST = Path("richlist_pre_wswift.json")
 
-WEI = Decimal("1000000000000000000")
-
 
 # --------------------------------------------------
 # CSV IMPORT
@@ -132,10 +130,8 @@ def main():
 
         if key not in combined:
             combined[key] = {
-                "address": address,
-                "balance": Decimal("0"),
-                "liquidBalance": int(item.get("liquidBalance", "0")),
-                "shares": str(item.get("shares", "0"))
+                **item,
+                "balance": Decimal("0")
             }
 
         combined[key]["balance"] += balance
@@ -145,27 +141,16 @@ def main():
         WSWIFT_CSV, "wSWIFT"
     )
 
-    # Merge wSWIFT balances.
-    # These are liquid SWIFT balances, not staking balances.
+    # Add wSWIFT to total balance only.
     for key, balance in wswift_holders.items():
 
         if key not in combined:
             combined[key] = {
                 "address": wswift_addresses[key],
-                "balance": Decimal("0"),
-                "liquidBalance": 0,
-                "shares": "0"
+                "balance": Decimal("0")
             }
 
-        raw_balance = balance * WEI
-
-        if raw_balance != raw_balance.to_integral_value():
-            raise ValueError(
-                f"wSWIFT balance has more than 18 decimal places: {balance}"
-            )
-
         combined[key]["balance"] += balance
-        combined[key]["liquidBalance"] += int(raw_balance)
 
     # Sort by balance, highest first.
     sorted_list = sorted(
@@ -175,15 +160,14 @@ def main():
     )
 
     # Convert Decimal values to strings to preserve precision.
-    output = [
-        {
-            "address": item["address"],
-            "balance": format(item["balance"], "f"),
-            "liquidBalance": str(item["liquidBalance"]),
-            "shares": str(item["shares"])
-        }
-        for item in sorted_list
-    ]
+    output = []
+
+    for item in sorted_list:
+
+        holder = dict(item)
+        holder["balance"] = format(item["balance"], "f")
+
+        output.append(holder)
 
     # Preserve all original metadata.
     if isinstance(original_data, dict):
