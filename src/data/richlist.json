@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T08:47:44+00:00",
+  "lastUpdated": "2026-12-29T08:47:40+00:00",
   "holders": [
     {
       "address": "0x68b18cf8cfafce135d8c3686c119f7ab6e727fee",
@@ -11,11 +11,11 @@
     },
     {
       "address": "0x238a358808379702088667322f80ac48bad5e6c4",
-      "balance": "14372885.201619561146388570"
+      "balance": "14432894.009646094500562470"
     },
     {
       "address": "0x186ba3e093e68679bafe7c5e6944212953105649",
-      "balance": "12578293.142113265576376412"
+      "balance": "12548284.828448990442642626"
     },
     {
       "address": "SfGo9osMHMnbNQii72YWvDSaBAaS6reS1V",
@@ -46,12 +46,12 @@
       "balance": "5061445"
     },
     {
-      "address": "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
-      "balance": "5043325.844736771703196193"
-    },
-    {
       "address": "SW5dNj7GtntEVEM6JZMAuTo6DzFGU6CHn3",
       "balance": "5017265.84315206"
+    },
+    {
+      "address": "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
+      "balance": "5016764.899658720179549626"
     },
     {
       "address": "0x0c049d403ceaff72e5ab9b7ea945096d739331bb",
@@ -786,10 +786,6 @@
       "balance": "153113.57605086"
     },
     {
-      "address": "0x8624fc0623b57266057927524377fd864d60ac29",
-      "balance": "152065.224413445560366028"
-    },
-    {
       "address": "SeJEy8hisBhh2PJ37S3fFVnwheXM78TTVb",
       "balance": "151330.48642215"
     },
@@ -804,6 +800,10 @@
     {
       "address": "STcH5uw3QACkgYnTFRg6mTUx35fiesjD8H",
       "balance": "148803.67212664"
+    },
+    {
+      "address": "0x8624fc0623b57266057927524377fd864d60ac29",
+      "balance": "148625.675129238863572480"
     },
     {
       "address": "0xc3e0b835b869eeee6a3fcbb659935d5f7818a808",
@@ -9659,6 +9659,10 @@
     },
     {
       "address": "0xa2849c30286efcb7ea8b5bc0c43e8ed406af9164",
+      "balance": "0.000000000000000001"
+    },
+    {
+      "address": "0x7ad6c7b41a23c898af18ed7f94a13ef7b6b75443",
       "balance": "0.000000000000000001"
     },
     {
