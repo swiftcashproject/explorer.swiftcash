@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Crown } from 'lucide-react';
 import { getAddress } from 'ethers';
 import richlistData from '../data/richlist.json';
@@ -83,6 +82,41 @@ function classify(entries: Holder[]) {
 
 const { contractHolders, privateHolders } = classify(richlist);
 
+const CONTRACT_PAGES = Math.max(1, Math.ceil(contractHolders.length / PAGE_SIZE));
+const HOLDER_PAGES = Math.max(1, Math.ceil(privateHolders.length / PAGE_SIZE));
+
+function clampPage(value: unknown, maxPages: number): number {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 1) return 1;
+  return Math.min(n, maxPages);
+}
+
+function readPages(): { contractPage: number; holderPage: number } {
+  // Supports: #richlist, #richlist/<holderPage>, #richlist/<contractPage>/<holderPage>
+  const rawHash = window.location.hash.replace(/^#/, '').split('?')[0];
+  const parts = rawHash.split('/').filter(Boolean);
+
+  if (parts[0] !== 'richlist') {
+    return { contractPage: 1, holderPage: 1 };
+  }
+
+  if (parts.length === 1) {
+    return { contractPage: 1, holderPage: 1 };
+  }
+
+  if (parts.length === 2) {
+    return {
+      contractPage: 1,
+      holderPage: clampPage(parts[1], HOLDER_PAGES),
+    };
+  }
+
+  return {
+    contractPage: clampPage(parts[1], CONTRACT_PAGES),
+    holderPage: clampPage(parts[2], HOLDER_PAGES),
+  };
+}
+
 function displayAddress(address: string): string {
   if (address.startsWith('0x')) {
     try {
@@ -94,7 +128,6 @@ function displayAddress(address: string): string {
 
   return address;
 }
-
 
 function AddressLink({
   address,
@@ -172,12 +205,13 @@ function Pagination({
   total: number;
   onChange: (page: number) => void;
 }) {
-  const pages = Math.ceil(total / PAGE_SIZE);
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  if (pages <= 1) return null;
+  if (total <= PAGE_SIZE) return null;
 
-  const start = (page - 1) * PAGE_SIZE + 1;
-  const end = Math.min(page * PAGE_SIZE, total);
+  const safePage = clampPage(page, pages);
+  const start = (safePage - 1) * PAGE_SIZE + 1;
+  const end = Math.min(safePage * PAGE_SIZE, total);
 
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -187,20 +221,22 @@ function Pagination({
 
       <div className="flex items-center gap-2">
         <button
-          onClick={() => onChange(page - 1)}
-          disabled={page === 1}
+          type="button"
+          onClick={() => onChange(safePage - 1)}
+          disabled={safePage <= 1}
           className="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
         >
           Previous
         </button>
 
         <span className="text-sm text-slate-400">
-          {page} / {pages}
+          {safePage} / {pages}
         </span>
 
         <button
-          onClick={() => onChange(page + 1)}
-          disabled={page === pages}
+          type="button"
+          onClick={() => onChange(safePage + 1)}
+          disabled={safePage >= pages}
           className="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
         >
           Next
@@ -254,8 +290,39 @@ function formatSmallBalance(n: number): string {
 }
 
 export default function RichList() {
-  const [contractPage, setContractPage] = useState(1);
-  const [holderPage, setHolderPage] = useState(1);
+  const [pages, setPages] = useState(readPages);
+
+  useEffect(() => {
+    const syncFromLocation = () => setPages(readPages());
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
+  }, []);
+
+  const updateHash = (next: { contractPage: number; holderPage: number }) => {
+    const clamped = {
+      contractPage: clampPage(next.contractPage, CONTRACT_PAGES),
+      holderPage: clampPage(next.holderPage, HOLDER_PAGES),
+    };
+
+    const nextHash =
+      clamped.contractPage === 1 && clamped.holderPage === 1
+        ? '#richlist'
+        : clamped.contractPage === 1
+          ? `#richlist/${clamped.holderPage}`
+          : `#richlist/${clamped.contractPage}/${clamped.holderPage}`;
+
+    setPages(clamped);
+
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(clamped, '', nextHash);
+    }
+  };
+
+  const { contractPage, holderPage } = pages;
 
   const timestamp = richlistFile.lastUpdated;
   const parsedTimestamp = timestamp ? new Date(timestamp) : null;
@@ -338,7 +405,7 @@ export default function RichList() {
       <Pagination
         page={contractPage}
         total={contractHolders.length}
-        onChange={setContractPage}
+        onChange={(p) => updateHash({ contractPage: p, holderPage })}
       />
 
       <SectionTitle>Holders</SectionTitle>
@@ -400,7 +467,7 @@ export default function RichList() {
       <Pagination
         page={holderPage}
         total={privateHolders.length}
-        onChange={setHolderPage}
+        onChange={(p) => updateHash({ contractPage, holderPage: p })}
       />
     </div>
   );

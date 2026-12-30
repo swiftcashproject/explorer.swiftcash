@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Loader2, TextSearch, Earth, Crown, Binoculars, SearchCheck, ReceiptText  } from 'lucide-react';
+import { Loader2, TextSearch, Earth, Crown, Binoculars, SearchCheck, ReceiptText } from 'lucide-react';
 import { getAddress } from 'ethers';
 import SearchField from '@/components/SearchField';
 import RichList from '@/components/RichList';
@@ -21,29 +21,40 @@ export default function App() {
   const [route, setRoute] = useState<Route>({ view: 'landing' });
 
   useEffect(() => {
+    let cancelled = false;
+
     const apply = async () => {
-      const hash = window.location.hash.slice(1);
+      const hash = window.location.hash.replace(/^#/, '').split('?')[0];
       if (!hash) {
-        setRoute({ view: 'landing' });
+        if (!cancelled) setRoute({ view: 'landing' });
         return;
       }
-      if (hash === 'richlist') {
-        setRoute({ view: 'richlist' });
+
+      const [kind, ...rest] = hash.split('/').filter(Boolean);
+
+      if (kind === 'richlist') {
+        if (!cancelled) setRoute({ view: 'richlist' });
         return;
       }
-      const [kind, ...rest] = hash.split('/');
+
       const address = decodeURIComponent(rest.join('/'));
       if (kind === 'legacy' && address.startsWith('S') && (await isValidLegacyAddress(address))) {
-        setRoute({ view: 'results', address, type: 'legacy' });
+        if (!cancelled) setRoute({ view: 'results', address, type: 'legacy' });
       } else if (kind === 'bnb' && /^0x[0-9a-fA-F]{40}$/.test(address)) {
-        setRoute({ view: 'results', address, type: 'evm' });
+        if (!cancelled) setRoute({ view: 'results', address, type: 'evm' });
       } else {
-        setRoute({ view: 'landing' });
+        if (!cancelled) setRoute({ view: 'landing' });
       }
     };
+
     apply();
     window.addEventListener('hashchange', apply);
-    return () => window.removeEventListener('hashchange', apply);
+    window.addEventListener('popstate', apply);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('hashchange', apply);
+      window.removeEventListener('popstate', apply);
+    };
   }, []);
 
   useEffect(() => {
