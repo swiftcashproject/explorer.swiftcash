@@ -211,8 +211,46 @@ function Pagination({
 }
 
 function formatBalance(balance: string): string {
-  const integerPart = balance.split('.')[0];
-  return formatAmount(integerPart);
+  const n = Number(balance);
+  if (!Number.isFinite(n)) return balance;
+
+  if (n >= 10000) {
+    return formatAmount(String(Math.round(n)));
+  }
+  if (n >= 0.01) {
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+  return formatSmallBalance(n);
+}
+
+// SI-suffixed formatting for balances below 0.01, e.g. 1e-18 -> "1.00a"
+const SMALL_UNITS: { threshold: number; suffix: string }[] = [
+  { threshold: 1e-3, suffix: 'm' },
+  { threshold: 1e-6, suffix: 'µ' },
+  { threshold: 1e-9, suffix: 'n' },
+  { threshold: 1e-12, suffix: 'p' },
+  { threshold: 1e-15, suffix: 'f' },
+  { threshold: 1e-18, suffix: 'a' },
+];
+
+function formatSmallBalance(n: number): string {
+  if (n === 0) return '0.00';
+
+  const unit = SMALL_UNITS.find((u) => n >= u.threshold);
+  if (!unit) {
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+  const scaled = n / unit.threshold;
+  // atto is the smallest on-chain unit, so 1.00a already means a full unit there
+  return unit.suffix === 'a'
+    ? String(Math.round(scaled)) + unit.suffix
+    : scaled.toFixed(2) + unit.suffix;
 }
 
 export default function RichList() {
@@ -233,20 +271,12 @@ export default function RichList() {
         })
       : 'Not available';
 
-  const filteredContracts = contractHolders.filter(
-    (c) => Number(c.balance) >= 1
-  );
-
-  const filteredHolders = privateHolders.filter(
-    (h) => Number(h.balance) >= 1
-  );
-
-  const visibleContracts = filteredContracts.slice(
+  const visibleContracts = contractHolders.slice(
     (contractPage - 1) * PAGE_SIZE,
     contractPage * PAGE_SIZE
   );
 
-  const visibleHolders = filteredHolders.slice(
+  const visibleHolders = privateHolders.slice(
     (holderPage - 1) * PAGE_SIZE,
     holderPage * PAGE_SIZE
   );
@@ -307,7 +337,7 @@ export default function RichList() {
 
       <Pagination
         page={contractPage}
-        total={filteredContracts.length}
+        total={contractHolders.length}
         onChange={setContractPage}
       />
 
@@ -369,7 +399,7 @@ export default function RichList() {
 
       <Pagination
         page={holderPage}
-        total={filteredHolders.length}
+        total={privateHolders.length}
         onChange={setHolderPage}
       />
     </div>
